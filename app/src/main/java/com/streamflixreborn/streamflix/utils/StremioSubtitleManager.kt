@@ -22,7 +22,6 @@ import java.util.zip.GZIPInputStream
 object StremioSubtitleManager {
     private const val TAG = "StremioSubtitles"
     private val ADDON_BASE_URLS = listOf(
-        "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJwb3J0dWd1ZXNlLWJyIl0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9",
         "https://opensubtitles-v3.strem.io"
     )
     private val httpClient: OkHttpClient by lazy {

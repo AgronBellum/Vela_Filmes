@@ -38,6 +38,7 @@ import java.net.URI
 import java.net.URLDecoder
 import java.net.URLEncoder
 import java.text.Normalizer
+import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
@@ -285,12 +286,43 @@ class MegaFlixExtractor : BaseStreamExtractor() {
         }
 
         if (!streamUrl.isNullOrBlank()) {
+            if (isUnusableLululaCandidate(streamUrl, targetUrl)) {
+                Log.w(TAG, "[$name] CDN Lulula redirecionou para HTTP; usando resolucao WebView/JS")
+                return@withContext null
+            }
             Log.i(TAG, "[$name] Stream resolvido via HTTP Direto: $streamUrl")
         } else {
             Log.w(TAG, "[$name] Falha na extração HTTP para: $resolvedUrl")
         }
 
         streamUrl
+    }
+
+    /** Faz o fallback para o WebView quando a CDN retornada pelo moon.php está quebrada. */
+    private fun isUnusableLululaCandidate(streamUrl: String, targetUrl: String): Boolean {
+        val isLulula = targetUrl.contains("lulula.site", ignoreCase = true) ||
+            streamUrl.contains("tnmr.org", ignoreCase = true) ||
+            streamUrl.contains("cdn1010.cdn-tnmr.org", ignoreCase = true)
+        if (!isLulula || !isStrictMediaUrl(streamUrl)) return false
+
+        return runCatching {
+            val probeClient = okHttpClient.newBuilder()
+                .followRedirects(false)
+                .followSslRedirects(false)
+                .connectTimeout(4, TimeUnit.SECONDS)
+                .readTimeout(4, TimeUnit.SECONDS)
+                .callTimeout(5, TimeUnit.SECONDS)
+                .build()
+            val request = Request.Builder()
+                .url(streamUrl)
+                .headers(buildHeaders(streamUrl, targetUrl).toHeaders())
+                .head()
+                .build()
+            probeClient.newCall(request).execute().use { response ->
+                val location = response.header("Location").orEmpty()
+                response.code in 300..399 && location.startsWith("http://", ignoreCase = true)
+            }
+        }.getOrDefault(false)
     }
 
     private fun tryDecodePlayerLink(url: String): String? {
@@ -462,6 +494,33 @@ class MegaFlixExtractor : BaseStreamExtractor() {
                 .build()
 
             val html = okHttpClient.newCall(request).execute().use { it.body?.string().orEmpty() }
+
+            // O player oficial chama /dl?op=view antes de usar o HLS. Essa
+            // chamada ativa a sessão/CDN correta para o link retornado.
+            val counterPath = html.substringAfter("/dl?op=view&", "")
+                .substringBefore("'")
+                .substringBefore('"')
+                .trim()
+            if (counterPath.isNotBlank()) {
+                val origin = runCatching {
+                    val uri = URI(referer)
+                    "${uri.scheme}://${uri.host}"
+                }.getOrNull()
+                if (!origin.isNullOrBlank()) {
+                    val counterUrl = "$origin/dl?op=view&${counterPath.replace("adb=1", "adb=0")}"
+                    runCatching {
+                        val counterRequest = Request.Builder()
+                            .url(counterUrl)
+                            .headers(buildHeaders(counterUrl, referer).toHeaders())
+                            .build()
+                        okHttpClient.newCall(counterRequest).execute().use { response ->
+                            Log.d(TAG, "[$name] Sessao Lulula ativada: HTTP ${response.code}")
+                        }
+                    }.onFailure {
+                        Log.w(TAG, "[$name] Falha ao ativar sessao Lulula: ${it.message}")
+                    }
+                }
+            }
 
             val fileRegex = """file\s*:\s*["'](https?://[^"']+\.(?:m3u8|txt|mp4)[^"']*)["']""".toRegex(RegexOption.IGNORE_CASE)
             fileRegex.find(html)?.groupValues?.getOrNull(1)
@@ -841,7 +900,8 @@ class MegaFlixExtractor : BaseStreamExtractor() {
 
         val refererHeader = when {
             isHideHide -> "https://hidehide.shop/"
-            "lulula.site" in streamUrl || "lulula.site" in targetUrl -> "https://lulula.site/"
+            "lulula.site" in streamUrl || "lulula.site" in targetUrl ->
+                targetUrl.takeIf { it.contains("lulula.site/e/", ignoreCase = true) } ?: "https://lulula.site/"
             isLuluvdo -> "https://luluvdo.com/"
             "vidhigh" in streamUrl || "vidhigh" in targetUrl -> "https://vidhigh-stream.com/"
             "vidara" in streamUrl || "vidara" in targetUrl -> "https://vidara.so/"
@@ -908,9 +968,21 @@ class MegaFlixExtractor : BaseStreamExtractor() {
                 lower.contains("index.m3u8") ||
                 lower.contains("playlist.m3u8")
 
-        if (hasMediaExtension) return true
+        if (hasMediaExtension || isVidHighPlaylistUrl(cleanUrl)) return true
 
         return lower.contains("/hls/") || lower.contains("/hls2/") || lower.contains("/hls3/")
+    }
+
+    /**
+     * VidHigh serves a valid HLS manifest with an intentionally non-standard
+     * extension (for example, index-s540p-v1.txt). The segments use similarly
+     * disguised .woff/.woff2 names, but the manifest itself is still directly
+     * playable by Media3 when its MIME type is set to HLS.
+     */
+    private fun isVidHighPlaylistUrl(url: String): Boolean {
+        val path = runCatching { URI(url).path.lowercase() }.getOrNull().orEmpty()
+        return path.contains("/play/") &&
+            Regex("/index-[^/]+\\.txt$").containsMatchIn(path)
     }
 
     // ============================================================
@@ -1185,7 +1257,8 @@ class MegaFlixExtractor : BaseStreamExtractor() {
                     if (seen.has(url) || isIgnored(url)) return;
 
                     var lower = url.toLowerCase();
-                    if (lower.indexOf('.m3u8') !== -1 || lower.indexOf('.mp4') !== -1 || lower.indexOf('.mpd') !== -1 || lower.indexOf('/hls/') !== -1 || lower.indexOf('/hls2/') !== -1 || lower.indexOf('/hls3/') !== -1 || lower.indexOf('master.txt') !== -1 || lower.indexOf('.urlset') !== -1) {
+                    var isVidHighPlaylist = lower.indexOf('/play/') !== -1 && /\/index-[^/]+\.txt(?:[?#]|$)/i.test(lower);
+                    if (lower.indexOf('.m3u8') !== -1 || lower.indexOf('.mp4') !== -1 || lower.indexOf('.mpd') !== -1 || lower.indexOf('/hls/') !== -1 || lower.indexOf('/hls2/') !== -1 || lower.indexOf('/hls3/') !== -1 || lower.indexOf('master.txt') !== -1 || lower.indexOf('.urlset') !== -1 || isVidHighPlaylist) {
                         seen.add(url);
                         console.log('$CONSOLE_PREFIX ' + url);
                         if (window.MegaFlix && window.MegaFlix.openPlayer) {
