@@ -25,6 +25,7 @@
     <!-- Barra inferior de navegação -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bnv_main"
+        android:theme="@style/BottomNavigationViewTheme"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="?attr/app_background_color"

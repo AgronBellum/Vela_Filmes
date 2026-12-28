@@ -20,6 +20,11 @@
         <item name="android:textSize">11sp</item>
     </style>
 
+    <style name="BottomNavigationViewTheme">
+        <item name="colorControlNormal">@color/bottom_navigation_default</item>
+        <item name="colorControlActivated">@color/bottom_navigation_default</item>
+    </style>
+
     <!-- Tema Nero Amoled/Oled per Mobile -->
     <style name="AppTheme.Mobile.NeroAmoledOled" parent="AppTheme.Mobile">
         <item name="app_background_color">#070707F1</item>
