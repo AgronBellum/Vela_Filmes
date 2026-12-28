@@ -20,11 +20,6 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Instalar plataforma Android usada pelo app
-        run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
-
       - name: Preparar configuração e assinatura
         env:
           APP_LAYOUT: ${{ secrets.APP_LAYOUT }}
