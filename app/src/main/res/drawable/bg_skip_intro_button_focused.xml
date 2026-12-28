@@ -6,8 +6,8 @@
         android:angle="0"
         android:startColor="?attr/app_background_color"
         android:endColor="?attr/colorAccent" />
-    <stroke android:width="2dp" android:color="?attr/colorControlActivated" />
+    <stroke android:width="3dp" android:color="?attr/colorControlActivated" />
 
-    <corners android:radius="24dp" />
+    <corners android:radius="26dp" />
 
 </shape>

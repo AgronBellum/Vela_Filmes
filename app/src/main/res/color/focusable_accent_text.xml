@@ -9,7 +9,7 @@
     <!-- Texto pressionado -->
     <item
         android:state_pressed="true"
-        android:color="#FFFFFFFF" />
+        android:color="#FFFFFFE5" />
 
     <!-- Texto normal: cor de destaque do tema -->
     <item

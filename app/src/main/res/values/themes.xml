@@ -22,7 +22,7 @@
 
     <!-- Tema Nero Amoled/Oled per Mobile -->
     <style name="AppTheme.Mobile.NeroAmoledOled" parent="AppTheme.Mobile">
-        <item name="app_background_color">#000000</item>
+        <item name="app_background_color">#070707F1</item>
         <item name="android:windowBackground">@drawable/bg_splash_screen_amoled</item>
         <item name="android:colorBackground">#000000</item>
         <item name="colorAccent">#FFFFFF</item>

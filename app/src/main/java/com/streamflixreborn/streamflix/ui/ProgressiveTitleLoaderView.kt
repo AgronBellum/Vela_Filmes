@@ -118,7 +118,7 @@ class ProgressiveTitleLoaderView @JvmOverloads constructor(
         layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
         gravity = Gravity.CENTER
         setTextColor(Color.WHITE)
-        textSize = 32f
+        textSize = 42f
         typeface = Typeface.createFromAsset(context.assets,"fonts/BebasNeue-Regular.ttf")
         setShadowLayer(12f, 0f, 3f, Color.BLACK)
         alpha = alphaValue
