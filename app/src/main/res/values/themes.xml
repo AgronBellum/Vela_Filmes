@@ -23,6 +23,7 @@
     <style name="BottomNavigationViewTheme">
         <item name="colorControlNormal">@color/bottom_navigation_default</item>
         <item name="colorControlActivated">@color/bottom_navigation_default</item>
+        <item name="android:textColorSecondary">@color/bottom_navigation_default</item>
     </style>
 
     <!-- Tema Nero Amoled/Oled per Mobile -->
