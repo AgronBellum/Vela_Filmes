@@ -45,8 +45,8 @@ android {
         applicationId "com.streamflixreborn.streamflix"
         minSdk 21
         targetSdk 35
-        versionCode 179
-        versionName "1.7.149"
+        versionCode 180
+        versionName "1.7.150"
 
         // "auto" keeps both launchers in the APK so Android can select the
         // appropriate interface for phones and Leanback/TV devices.
@@ -83,6 +83,17 @@ android {
         jvmTarget = '17'
     }
 
+    signingConfigs {
+        release {
+            if (signingPropertiesFile.exists()) {
+                storeFile project.rootProject.file(signingProperties.getProperty('storeFile'))
+                storePassword signingProperties.getProperty('storePassword')
+                keyAlias signingProperties.getProperty('keyAlias')
+                keyPassword signingProperties.getProperty('keyPassword')
+            }
+        }
+    }
+
     buildTypes {
         debug {
             minifyEnabled false
@@ -97,17 +108,6 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (signingPropertiesFile.exists()) {
                 signingConfig signingConfigs.release
-            }
-        }
-    }
-
-    signingConfigs {
-        release {
-            if (signingPropertiesFile.exists()) {
-                storeFile project.rootProject.file(signingProperties.getProperty('storeFile'))
-                storePassword signingProperties.getProperty('storePassword')
-                keyAlias signingProperties.getProperty('keyAlias')
-                keyPassword signingProperties.getProperty('keyPassword')
             }
         }
     }
