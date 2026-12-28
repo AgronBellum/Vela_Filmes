@@ -4,14 +4,17 @@
     <!-- Botão focado -->
     <item android:state_focused="true">
         <shape android:shape="rectangle">
-            <corners android:radius="18dp" />
+            <corners android:radius="20dp" />
 
             <gradient
+                android:type="linear"
                 android:angle="0"
                 android:startColor="?attr/app_background_color"
-                android:centerColor="?attr/colorAccent"
                 android:endColor="?attr/colorAccent" />
-            <stroke android:width="2dp" android:color="?attr/colorControlActivated" />
+
+            <stroke
+                android:width="2dp"
+                android:color="?attr/colorControlActivated" />
         </shape>
     </item>
 
@@ -21,11 +24,14 @@
             <corners android:radius="18dp" />
 
             <gradient
+                android:type="linear"
                 android:angle="0"
                 android:startColor="?attr/app_background_color"
-                android:centerColor="?attr/colorAccent"
                 android:endColor="?attr/colorAccent" />
-            <stroke android:width="1dp" android:color="?attr/colorControlActivated" />
+
+            <stroke
+                android:width="1dp"
+                android:color="?attr/colorControlActivated" />
         </shape>
     </item>
 
@@ -35,9 +41,9 @@
             <corners android:radius="18dp" />
 
             <gradient
+                android:type="linear"
                 android:angle="0"
                 android:startColor="?attr/app_background_color"
-                android:centerColor="?attr/app_background_color"
                 android:endColor="?attr/colorAccent" />
         </shape>
     </item>

@@ -5,12 +5,11 @@
     <!-- Formato arredondado -->
     <corners android:radius="999dp" />
 
-    <!-- Gradiente seguindo o tema -->
+    <!-- Gradiente de duas cores seguindo o tema -->
     <gradient
         android:type="linear"
         android:angle="0"
         android:startColor="?attr/app_background_color"
-        android:centerColor="?attr/app_background_color"
         android:endColor="?attr/colorAccent" />
 
     <!-- Borda discreta na cor do tema -->

@@ -5,14 +5,14 @@
     <!-- Cantos arredondados -->
     <corners android:radius="27dp" />
 
-    <!-- Gradiente seguindo o tema escolhido -->
+    <!-- Gradiente horizontal com duas cores do tema -->
     <gradient
         android:type="linear"
         android:angle="0"
         android:startColor="?attr/app_background_color"
-        android:centerColor="?attr/colorAccent"
         android:endColor="?attr/colorAccent" />
 
+    <!-- Borda original -->
     <stroke
         android:width="1dp"
         android:color="?attr/colorControlActivated" />

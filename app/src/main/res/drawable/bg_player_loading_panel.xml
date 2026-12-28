@@ -2,17 +2,10 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
 
+    <!-- Cantos arredondados -->
     <corners android:radius="24dp" />
 
-    <gradient
-        android:angle="0"
-        android:startColor="#CC000000"
-        android:centerColor="#B3000000"
-        android:endColor="?attr/app_background_color"
-        android:centerX="0.82" />
-
-    <stroke
-        android:width="1dp"
-        android:color="?attr/colorAccent" />
+    <!-- Fundo totalmente transparente -->
+    <solid android:color="@android:color/transparent" />
 
 </shape>

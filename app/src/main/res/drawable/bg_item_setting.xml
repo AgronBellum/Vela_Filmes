@@ -1,23 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <item android:state_focused="true">
+    <!-- Botão pressionado -->
+    <item android:state_pressed="true">
         <shape android:shape="rectangle">
+
             <corners android:radius="8dp" />
+
             <gradient
+                android:type="linear"
                 android:angle="0"
                 android:startColor="?attr/app_background_color"
-                android:centerColor="?attr/colorAccent"
                 android:endColor="?attr/colorAccent" />
-            <stroke android:width="2dp" android:color="?attr/colorControlActivated" />
+
+            <stroke
+                android:width="2dp"
+                android:color="?attr/colorControlActivated" />
+
         </shape>
     </item>
 
+    <!-- Botão focado -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+
+            <corners android:radius="8dp" />
+
+            <gradient
+                android:type="linear"
+                android:angle="0"
+                android:startColor="?attr/app_background_color"
+                android:endColor="?attr/colorAccent" />
+
+            <stroke
+                android:width="2dp"
+                android:color="?attr/colorControlActivated" />
+
+        </shape>
+    </item>
+
+    <!-- Botão normal -->
     <item>
         <shape android:shape="rectangle">
+
             <corners android:radius="8dp" />
+
             <solid android:color="?attr/app_background_color" />
-            <stroke android:width="1dp" android:color="?attr/colorAccent" />
+
+            <stroke
+                android:width="1dp"
+                android:color="?attr/colorAccent" />
+
         </shape>
     </item>
 

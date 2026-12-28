@@ -1,8 +1,8 @@
 {
-  "versionCode": 180,
-  "versionName": "1.7.150",
+  "versionCode": 181,
+  "versionName": "1.7.151",
   "apkUrl": "https://github.com/AgronBellum/Vela_Filmes/releases/latest/download/app-debug.apk",
   "apkUrlMobile": "https://github.com/AgronBellum/Vela_Filmes/releases/latest/download/app-debug-mobile.apk",
   "apkUrlTv": "https://github.com/AgronBellum/Vela_Filmes/releases/latest/download/app-debug-tv.apk",
-  "changelog": "Visual mais padronizado e profissional; botões arredondados com gradientes adaptados ao tema; foco e contraste aprimorados na TV; painéis, menus, player, canais e configurações com cores consistentes; correções de compilação e estabilidade dos recursos."
+  "changelog": "Correção de falha contínua na TV Box causada por gradientes incompatíveis; fontes VidHigh e Lulula do MegaFlix mantidas."
 }
