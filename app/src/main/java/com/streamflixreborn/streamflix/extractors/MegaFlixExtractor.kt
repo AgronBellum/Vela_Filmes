@@ -63,7 +63,9 @@ class MegaFlixExtractor : BaseStreamExtractor() {
         "filemoon", "filemolson", "streamtape", "doodstream", "mixdrop", "voe", "embedplay",
         "vod07e001", "vod07", "vod", "fun", "hidehide", "hide", "listeamed", "voltz", "cnvs",
         "vidara", "upbolt", "futureengineering", "softwaredownloadhub", "acek-cdn", "tnmr.org",
-        "lulucdn", "lulustream", "shop", "site"
+        "lulucdn", "lulustream", "lulula.site", "cdn1010.cdn-tnmr.org",
+        "vidhigh-stream.com", "vidhigh-embed.com", "vidhigh-player.com",
+        "shop", "site"
     )
 
     private val mutex = Mutex()
@@ -272,9 +274,11 @@ class MegaFlixExtractor : BaseStreamExtractor() {
         val streamUrl = when {
             "hidehide" in resolvedUrl || "hide" in resolvedUrl -> extractHideHide(resolvedUrl)
             "vidara" in resolvedUrl -> extractVidara(resolvedUrl)
-            "upbolt" in resolvedUrl || "luluvdo" in resolvedUrl ||
+            "upbolt" in resolvedUrl || "luluvdo" in resolvedUrl || "lulula.site" in resolvedUrl ||
                     "playerwish" in resolvedUrl || "streamwish" in resolvedUrl ||
                     "filemoon" in resolvedUrl || "filemolson" in resolvedUrl -> extractPackedHost(resolvedUrl)
+            "vidhigh-stream.com" in resolvedUrl || "vidhigh-embed.com" in resolvedUrl ||
+                    "vidhigh-player.com" in resolvedUrl -> extractGenericHost(resolvedUrl)
             "voe" in resolvedUrl -> extractVoe(resolvedUrl)
             "mixdrop" in resolvedUrl -> extractMixdrop(resolvedUrl)
             else -> extractGenericHost(resolvedUrl)
@@ -833,11 +837,13 @@ class MegaFlixExtractor : BaseStreamExtractor() {
         val isHideHide = "hide" in streamUrl || "hide" in targetUrl || "hidehide" in streamUrl || "hidehide" in targetUrl ||
                 "master.txt" in streamUrl || ".urlset" in streamUrl || "/hls3/" in streamUrl || "softwaredownloadhub" in streamUrl || "acek-cdn" in streamUrl || "futureengineering" in streamUrl
 
-        val isLuluvdo = "luluvdo" in streamUrl || "luluvdo" in targetUrl || "tnmr.org" in streamUrl || "lulucdn" in streamUrl || "lulustream" in streamUrl
+        val isLuluvdo = "luluvdo" in streamUrl || "luluvdo" in targetUrl || "lulula.site" in streamUrl || "lulula.site" in targetUrl || "tnmr.org" in streamUrl || "lulucdn" in streamUrl || "lulustream" in streamUrl
 
         val refererHeader = when {
             isHideHide -> "https://hidehide.shop/"
+            "lulula.site" in streamUrl || "lulula.site" in targetUrl -> "https://lulula.site/"
             isLuluvdo -> "https://luluvdo.com/"
+            "vidhigh" in streamUrl || "vidhigh" in targetUrl -> "https://vidhigh-stream.com/"
             "vidara" in streamUrl || "vidara" in targetUrl -> "https://vidara.so/"
             "upbolt" in streamUrl || "upbolt" in targetUrl -> "https://upbolt.to/"
             "listeamed" in streamUrl || "listeamed" in targetUrl -> "https://listeamed.net/"
