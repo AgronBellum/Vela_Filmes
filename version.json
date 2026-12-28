@@ -1,6 +1,6 @@
 {
-  "versionCode": 172,
-  "versionName": "1.7.142",
-  "apkUrl": "https://github.com/AgronBellum/Vela_Filmes/releases/latest/download/app-release.apk",
+  "versionCode": 173,
+  "versionName": "1.7.143",
+  "apkUrl": "https://github.com/AgronBellum/Vela_Filmes/releases/latest/download/app-debug.apk",
   "changelog": "Visual mais padronizado e profissional; botões arredondados com gradientes adaptados ao tema; foco e contraste aprimorados na TV; painéis, menus, player, canais e configurações com cores consistentes; correções de compilação e estabilidade dos recursos."
 }
