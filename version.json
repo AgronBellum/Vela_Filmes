@@ -1,6 +1,8 @@
 {
-  "versionCode": 177,
-  "versionName": "1.7.147",
+  "versionCode": 178,
+  "versionName": "1.7.148",
   "apkUrl": "https://github.com/AgronBellum/Vela_Filmes/releases/latest/download/app-debug.apk",
+  "apkUrlMobile": "https://github.com/AgronBellum/Vela_Filmes/releases/latest/download/app-debug.apk",
+  "apkUrlTv": "https://github.com/AgronBellum/Vela_Filmes/releases/latest/download/app-debug-tv.apk",
   "changelog": "Visual mais padronizado e profissional; botões arredondados com gradientes adaptados ao tema; foco e contraste aprimorados na TV; painéis, menus, player, canais e configurações com cores consistentes; correções de compilação e estabilidade dos recursos."
 }

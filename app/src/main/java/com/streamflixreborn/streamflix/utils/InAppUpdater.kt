@@ -28,8 +28,16 @@ object InAppUpdater {
         val versionCode: Int,
         val versionName: String,
         val apkUrl: String,
+        val apkUrlMobile: String = "",
+        val apkUrlTv: String = "",
         val changelog: String = "",
-    )
+    ) {
+        fun urlForCurrentLayout(): String = when {
+            BuildConfig.APP_LAYOUT == "tv" && apkUrlTv.isNotBlank() -> apkUrlTv
+            BuildConfig.APP_LAYOUT != "tv" && apkUrlMobile.isNotBlank() -> apkUrlMobile
+            else -> apkUrl
+        }
+    }
 
     suspend fun getUpdate(): UpdateInfo? = withContext(Dispatchers.IO) {
         val separator = if (VERSION_URL.contains('?')) '&' else '?'
@@ -53,7 +61,8 @@ object InAppUpdater {
                 json.decodeFromString<UpdateInfo>(reader.readText())
             }
 
-            info.takeIf {
+            val selectedApkUrl = info.urlForCurrentLayout()
+            info.copy(apkUrl = selectedApkUrl).takeIf {
                 it.versionCode > BuildConfig.VERSION_CODE &&
                     it.versionName.isNotBlank() &&
                     it.apkUrl.startsWith("https://")

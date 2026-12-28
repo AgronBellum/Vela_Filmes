@@ -22,7 +22,6 @@ jobs:
 
       - name: Preparar configuração e assinatura
         env:
-          APP_LAYOUT: ${{ secrets.APP_LAYOUT }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           SUBDL_API_KEY: ${{ secrets.SUBDL_API_KEY }}
           RABBITSTREAM_SOURCE_API: ${{ secrets.RABBITSTREAM_SOURCE_API }}
@@ -34,7 +33,7 @@ jobs:
           test -n "$ANDROID_KEYSTORE_BASE64"
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > release.jks
           cat > local.properties <<EOF
-          APP_LAYOUT=${APP_LAYOUT:-tv}
+          APP_LAYOUT=mobile
           TMDB_API_KEY=$TMDB_API_KEY
           SUBDL_API_KEY=$SUBDL_API_KEY
           RABBITSTREAM_SOURCE_API=$RABBITSTREAM_SOURCE_API
@@ -46,11 +45,23 @@ jobs:
           keyPassword=$KEY_PASSWORD
           EOF
 
-      - name: Gerar APK assinado
-        run: chmod +x gradlew && ./gradlew assembleDebug
+      - name: Gerar APK mobile assinado
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/app-debug-mobile.apk
+
+      - name: Gerar APK TV assinado
+        run: |
+          sed -i 's/^APP_LAYOUT=.*/APP_LAYOUT=tv/' local.properties
+          ./gradlew clean assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/app-debug-tv.apk
+          cp app/build/outputs/apk/debug/app-debug-mobile.apk app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publicar GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: |
+            app/build/outputs/apk/debug/app-debug-mobile.apk
+            app/build/outputs/apk/debug/app-debug-tv.apk
