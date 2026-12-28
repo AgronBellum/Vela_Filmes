@@ -293,7 +293,9 @@ class PlayerViewModel(
                         )
                     }
                 }
-                    .let { filterOpenSubtitles(videoType, it) }
+                    // O OpenSubtitles pode retornar o título internacional (por exemplo,
+                    // "Forged in Fire" para "Desafio Sob Fogo"). Não filtrar pela metadata
+                    // textual: isso descartava legendas válidas, inclusive PT-BR e outros idiomas.
                     .sortedWith(compareBy({ it.languageName }, { it.subDownloadsCnt }))
 
                 Log.d("PlayerViewModel", "Ricerca OpenSubtitles completata: ${subtitles.size} risultati")
