@@ -45,10 +45,13 @@ android {
         applicationId "com.streamflixreborn.streamflix"
         minSdk 21
         targetSdk 35
-        versionCode 175
-        versionName "1.7.145"
+        versionCode 176
+        versionName "1.7.146"
 
-        buildConfigField "String", "APP_LAYOUT", "\"${properties.getProperty("APP_LAYOUT")}\""
+        // "auto" keeps both launchers in the APK so Android can select the
+        // appropriate interface for phones and Leanback/TV devices.
+        def configuredAppLayout = properties.getProperty("APP_LAYOUT", "auto").trim().toLowerCase()
+        buildConfigField "String", "APP_LAYOUT", "\"${configuredAppLayout}\""
         buildConfigField "String", "TMDB_API_KEY", "\"${properties.getProperty("TMDB_API_KEY")}\""
         buildConfigField "String", "SUBDL_API_KEY", "\"${properties.getProperty("SUBDL_API_KEY")}\""
         buildConfigField "String", "RABBITSTREAM_SOURCE_API", "\"${properties.getProperty("RABBITSTREAM_SOURCE_API")}\""
@@ -61,7 +64,7 @@ android {
 
     sourceSets {
         main {
-            def appLayout = properties.getProperty("APP_LAYOUT")
+            def appLayout = properties.getProperty("APP_LAYOUT", "auto").trim().toLowerCase()
             if (appLayout == "mobile") {
                 manifest.srcFile "${project.rootDir}/app/src/main/mobile/AndroidManifest.xml"
             } else if (appLayout == "tv") {

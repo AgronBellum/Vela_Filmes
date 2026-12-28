@@ -34,7 +34,7 @@ jobs:
           test -n "$ANDROID_KEYSTORE_BASE64"
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > release.jks
           cat > local.properties <<EOF
-          APP_LAYOUT=${APP_LAYOUT:-mobile}
+          APP_LAYOUT=${APP_LAYOUT:-auto}
           TMDB_API_KEY=$TMDB_API_KEY
           SUBDL_API_KEY=$SUBDL_API_KEY
           RABBITSTREAM_SOURCE_API=$RABBITSTREAM_SOURCE_API

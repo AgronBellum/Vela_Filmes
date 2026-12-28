@@ -7,6 +7,7 @@ import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -95,6 +96,7 @@ class LiveTvPlayerTvFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        requireActivity().window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         WindowInsetsControllerCompat(requireActivity().window, requireActivity().window.decorView)
             .hide(WindowInsetsCompat.Type.systemBars())
         player?.play()
@@ -103,6 +105,7 @@ class LiveTvPlayerTvFragment : Fragment() {
 
     override fun onPause() {
         player?.pause()
+        requireActivity().window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         super.onPause()
     }
 
