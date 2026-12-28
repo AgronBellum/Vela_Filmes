@@ -45,8 +45,8 @@ android {
         applicationId "com.streamflixreborn.streamflix"
         minSdk 21
         targetSdk 35
-        versionCode 176
-        versionName "1.7.146"
+        versionCode 177
+        versionName "1.7.147"
 
         // "auto" keeps both launchers in the APK so Android can select the
         // appropriate interface for phones and Leanback/TV devices.
