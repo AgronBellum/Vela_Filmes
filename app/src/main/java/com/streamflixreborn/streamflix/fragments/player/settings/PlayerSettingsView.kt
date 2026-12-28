@@ -1476,7 +1476,13 @@ abstract class PlayerSettingsView @JvmOverloads constructor(
                             values.any {
                                 it == "pt-pt" || it == "pt_pt" || it.contains("portugal")
                             } -> 1
-                            else -> 2
+                            values.any {
+                                it == "pt" || it == "por" || it.contains("portuguese")
+                            } -> 2
+                            values.any {
+                                it.contains("translated") || it.contains("translation") || it.contains(" ai")
+                            } -> 3
+                            else -> 4
                         }
                     }
                 }

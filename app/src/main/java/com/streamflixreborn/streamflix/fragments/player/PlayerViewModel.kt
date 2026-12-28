@@ -466,8 +466,12 @@ class PlayerViewModel(
         Log.d("PlayerViewModel", "Início download legenda Stremio: ${subtitle.lang}")
          _subtitleState.emit(SubtitleState.DownloadingStremioSubtitle)
         try {
-             val uri = StremioSubtitleManager.downloadAndNormalize(context, subtitle.url ?: "")
-             val mimeType = StremioSubtitleManager.getMimeType(subtitle.url ?: "")
+             val uri = StremioSubtitleManager.downloadAndNormalize(
+                 context,
+                 subtitle.url ?: "",
+                 subtitle.format
+             )
+             val mimeType = StremioSubtitleManager.getMimeType(subtitle.url ?: "", subtitle.format)
         
             Log.d("PlayerViewModel", "Download Stremio concluído: $uri")
             _subtitleState.emit(
