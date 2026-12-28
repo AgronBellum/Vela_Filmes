@@ -18,7 +18,12 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
+
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Instalar plataforma Android usada pelo app
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Preparar configuração e assinatura
         env:
