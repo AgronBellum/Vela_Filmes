@@ -14,6 +14,7 @@ import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
+import java.io.ByteArrayInputStream
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.zip.GZIPInputStream
@@ -153,14 +154,19 @@ object StremioSubtitleManager {
                 ".${subtitleExtension(subtitleUrl, format)}",
                 context.cacheDir
             )
-            response.body?.byteStream()?.use { input ->
-                val subtitleInput = if (subtitleUrl.substringBefore('?').substringBefore('#')
-                        .endsWith(".gz", ignoreCase = true)
-                ) GZIPInputStream(input) else input
-                subtitleInput.use { decodedInput ->
-                    FileOutputStream(tempFile).use { output -> decodedInput.copyTo(output) }
-                }
-            } ?: throw Exception("Empty subtitle body")
+            val payload = response.body?.bytes() ?: throw Exception("Empty subtitle body")
+            val isGzipUrl = subtitleUrl.substringBefore('?').substringBefore('#')
+                .endsWith(".gz", ignoreCase = true)
+            val isGzipPayload = payload.size >= 2 &&
+                payload[0].toInt() and 0xFF == 0x1F && payload[1].toInt() and 0xFF == 0x8B
+            val subtitleInput = if (isGzipUrl && isGzipPayload) {
+                GZIPInputStream(ByteArrayInputStream(payload))
+            } else {
+                ByteArrayInputStream(payload)
+            }
+            subtitleInput.use { decodedInput ->
+                FileOutputStream(tempFile).use { output -> decodedInput.copyTo(output) }
+            }
             if (tempFile.length() == 0L) throw Exception("Empty subtitle file")
             if (tempFile.readText().trimStart().startsWith("<html", ignoreCase = true)) {
                 throw Exception("Subtitle provider returned an HTML error page")

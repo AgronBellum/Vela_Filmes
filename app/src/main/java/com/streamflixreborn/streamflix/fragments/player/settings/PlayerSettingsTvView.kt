@@ -587,7 +587,9 @@ class PlayerSettingsTvView @JvmOverloads constructor(
                     is Settings.Subtitle.Style.WindowOpacity -> context.getString(item.stringId)
                     is Settings.Subtitle.OpenSubtitles.Subtitle -> item.openSubtitle.subFileName
                     is Settings.Subtitle.SubDLSubtitles.Subtitle -> item.subDLSubtitle.releaseName ?: item.subDLSubtitle.name
-                    is Settings.Subtitle.StremioSubtitles.Subtitle -> item.stremioSubtitle.id
+                    is Settings.Subtitle.StremioSubtitles.Subtitle ->
+                        item.stremioSubtitle.lang?.takeIf { it.isNotBlank() }
+                            ?: item.stremioSubtitle.id
                     is Settings.Speed -> context.getString(item.stringId)
                     is Settings.ExtraBuffering -> context.getString(item.stringId)
                     is Settings.SoftwareDecoder -> context.getString(item.stringId)
