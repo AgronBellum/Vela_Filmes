@@ -47,7 +47,7 @@ jobs:
           EOF
 
       - name: Gerar APK release assinado
-        run: ./gradlew assembleRelease
+        run: chmod +x gradlew && ./gradlew assembleRelease
 
       - name: Publicar GitHub Release
         uses: softprops/action-gh-release@v2
